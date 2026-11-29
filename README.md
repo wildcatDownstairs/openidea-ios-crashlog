@@ -45,7 +45,7 @@ _Install Plugin from Package File…_.
 
 ```
 plugin.toml          manifest
-icon.svg             plugin icon
+icon.svg             plugin icon (icon_dark.svg for dark themes)
 src/lib.rs           component: dSYM lookup, atos, opening source files (Rust → wasm32-wasip2)
 web-src/             page source (TypeScript + Vite)
   main.ts            drawing and messages to the component

@@ -1,13 +1,14 @@
 id = "wildcatdownstairs.ios-crashlog"
 name = "iOS Crash Log"
-version = "0.1.0"
+version = "0.1.1"
 description = "Opens iOS crash reports (.ips and .crash) in a readable view: the exception, the crashed thread first, frames symbolicated with atos from the matching dSYM, click a frame to open its source line. macOS only. / 以易读的视图打开 iOS 崩溃报告（.ips 和 .crash）：异常信息、崩溃线程排在最前，用匹配的 dSYM 通过 atos 符号化，点击帧打开对应源码行。仅 macOS。"
 authors = ["wildcatDownstairs"]
 homepage = "https://github.com/wildcatDownstairs/openidea-ios-crashlog"
 license = "MIT"
-change-notes = "0.1.0 — First release: .ips and .crash reports, dSYM lookup by UUID (Spotlight, DerivedData, Archives, or Choose dSYM…), symbolication with atos, click to open the source line, copy the symbolicated report. / 首个版本：支持 .ips 和 .crash，按 UUID 查找 dSYM（Spotlight、DerivedData、Archives 或手动选择），用 atos 符号化，点击打开源码行，复制符号化后的报告。"
+change-notes = "0.1.1 — New plugin icon, with a dark variant. / 新的插件图标（含深色版本）。\n0.1.0 — First release: .ips and .crash reports, dSYM lookup by UUID (Spotlight, DerivedData, Archives, or Choose dSYM…), symbolication with atos, click to open the source line, copy the symbolicated report. / 首个版本：支持 .ips 和 .crash，按 UUID 查找 dSYM（Spotlight、DerivedData、Archives 或手动选择），用 atos 符号化，点击打开源码行，复制符号化后的报告。"
 categories = ["tools"]
 icon = "icon.svg"
+icon-dark = "icon_dark.svg"
 engines.openidea = "^1.16"
 wasm = "dist/plugin.wasm"
 activation = ["on-view:report"]

@@ -43,7 +43,7 @@
 
 ```
 plugin.toml          清单
-icon.svg             插件图标
+icon.svg             插件图标（深色主题用 icon_dark.svg）
 src/lib.rs           组件：查找 dSYM、atos、打开源文件（Rust → wasm32-wasip2）
 web-src/             页面源码（TypeScript + Vite）
   main.ts            绘制，以及发给组件的消息
