@@ -90,7 +90,7 @@ test("Apple's own .crash layout (tab, short addresses, file:line)", () => {
   });
   assert.equal(r.images[0].name, "My App");
   assert.deepEqual(symbolicationRequests(r, isAppImage), [
-    { uuid: UUID, name: "My App", arch: "arm64", base: 0x104980000, addresses: [0x104982094] },
+    { uuid: UUID, name: "My App", arch: "arm64", base: 0x104980000, addresses: [0x104982093] },
   ]);
 });
 
@@ -100,14 +100,16 @@ test("symbolication requests: app images only, each address once; results fill t
   assert.equal(reqs.length, 1);
   assert.deepEqual([reqs[0].uuid, reqs[0].arch, reqs[0].base], [UUID, "arm64", 0x104980000]);
   assert.equal(reqs[0].addresses.length, 7);
+  // 第 0 帧以外是返回地址：按地址 - 1 查（frame 4 在 0x104982270）
+  assert.ok(reqs[0].addresses.includes(0x10498226f) && !reqs[0].addresses.includes(0x104982270));
   const filled = applySymbols(r, UUID, {
-    "0x104982270": { symbol: "Order.price(at:)", offset: 76, file: "/src/Crashy/Sources/Order.swift", line: 20 },
+    "0x10498226f": { symbol: "Order.price(at:)", offset: 76, file: "/src/Crashy/Sources/Order.swift", line: 20 },
   });
   assert.equal(filled.threads[0].frames[4].file, "/src/Crashy/Sources/Order.swift");
   assert.equal(r.threads[0].frames[4].file, undefined, "the original report is unchanged");
   assert.match(toText(filled), /4 {3}Crashy {15}0x0000000104982270 Order\.price\(at:\) \+ 76 \(Order\.swift:20\)/);
   // atos 给了行号时没有偏移：复制出的文本再解析回来还是一样
-  const atos = applySymbols(r, UUID, { "0x104982094": { symbol: "Order.total()", file: "/src/Order.swift", line: 14 } });
+  const atos = applySymbols(r, UUID, { "0x104982093": { symbol: "Order.total()", file: "/src/Order.swift", line: 14 } });
   const again = parseReport(toText(atos)).threads[0].frames[5];
   assert.deepEqual(again, { image: "Crashy", address: 0x104982094, symbol: "Order.total()", file: "Order.swift", line: 14 });
 });

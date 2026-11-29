@@ -109,6 +109,7 @@ openidea-plugin pack . --key <发布者私钥> --publisher wildcatdownstairs
 
 - 页面解析报告，把没有符号的帧交给组件符号化，每个二进制镜像一个请求（UUID、架构、加载地址、地址列表）。组件运行
   `atos -fullPath -arch <架构> -o <dSYM>/Contents/Resources/DWARF/<二进制> -l <加载地址> <地址…>`。
+- 第 0 帧以外的地址是返回地址，按「地址 − 1」查，和 Apple 自己的符号化一致；不减的话可能指到调用的下一行。
 - 找到过的 dSYM 按 UUID 记住，直到组件被回收。
 - 哪些镜像算「App 自己的」按路径判断：在 `.app` 包里，或不在系统和 Xcode 的目录下。App 内嵌的框架也算。
 - `.ips` 的字段按名字读取；Apple 没有公开它的 schema。同一台 Mac 上模拟器写的报告往往已经被系统符号化，这些帧保持原样。

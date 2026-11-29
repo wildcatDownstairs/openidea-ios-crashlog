@@ -55,10 +55,13 @@ pub fn parse_atos_line(line: &str) -> Option<Value> {
     }
     if let Some((file, line)) = rest.strip_prefix('(').and_then(|r| r.strip_suffix(')')).and_then(|r| r.rsplit_once(':'))
     {
-        // `/<compiler-generated>:0` is no file to open
-        if !file.starts_with("/<") {
-            out.insert("file".into(), file.into());
-            out.insert("line".into(), line.parse::<u64>().unwrap_or(0).into());
+        // `/<compiler-generated>:0` and line 0 (generated code such as `main`) have no line to open
+        match line.parse::<u64>() {
+            Ok(line) if line > 0 && !file.starts_with("/<") => {
+                out.insert("file".into(), file.into());
+                out.insert("line".into(), line.into());
+            }
+            _ => {}
         }
     }
     Some(Value::Object(out))
@@ -304,6 +307,10 @@ mod tests {
         assert_eq!(parse_atos_line("main (in Crashy) + 12"), Some(json!({ "symbol": "main", "offset": 12 })));
         assert_eq!(parse_atos_line("0x0000000100019999 (in Crashy)"), None);
         assert_eq!(parse_atos_line("garbage"), None);
+        assert_eq!(
+            parse_atos_line("main (in Crashy) (/src/CrashyApp.swift:0)"),
+            Some(json!({ "symbol": "main" }))
+        );
     }
 
     #[test]

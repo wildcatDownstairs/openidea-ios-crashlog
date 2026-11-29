@@ -112,6 +112,8 @@ Attach the resulting `wildcatdownstairs.ios-crashlog-<version>.oiplugin` to a Gi
 - The page parses the report and asks the component to symbolicate the frames without a symbol, one request per
   binary image (UUID, architecture, load address, addresses). The component runs
   `atos -fullPath -arch <arch> -o <dSYM>/Contents/Resources/DWARF/<binary> -l <load address> <addresses…>`.
+- Frames other than frame 0 hold return addresses, so they are looked up at address − 1, as Apple's own
+  symbolication does; otherwise a frame can point at the line after the call.
 - A dSYM found once is remembered by UUID until the component is reclaimed.
 - Which images are "your app" is decided by their path: inside an `.app` bundle, or anywhere outside the system
   and Xcode folders. Frameworks embedded in the app count as your app.

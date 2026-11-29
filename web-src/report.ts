@@ -246,7 +246,7 @@ export interface SymbolicationRequest {
 export function symbolicationRequests(r: Report, isApp: (i: BinaryImage) => boolean): SymbolicationRequest[] {
   const out = new Map<string, SymbolicationRequest>();
   for (const t of r.threads) {
-    for (const f of t.frames) {
+    for (const [i, f] of t.frames.entries()) {
       if (f.symbol) continue;
       const img = imageOf(r, f);
       if (!img || !img.uuid || !isApp(img)) continue;
@@ -255,7 +255,8 @@ export function symbolicationRequests(r: Report, isApp: (i: BinaryImage) => bool
         req = { uuid: img.uuid, name: img.name, arch: img.arch, base: img.base, addresses: [] };
         out.set(img.uuid, req);
       }
-      if (!req.addresses.includes(f.address)) req.addresses.push(f.address);
+      const a = lookupAddress(f, i);
+      if (!req.addresses.includes(a)) req.addresses.push(a);
     }
   }
   return [...out.values()];
@@ -282,13 +283,18 @@ export interface Symbolicated {
 export function applySymbols(r: Report, uuid: string, symbols: Record<string, Symbolicated>): Report {
   const threads = r.threads.map((t) => ({
     ...t,
-    frames: t.frames.map((f) => {
+    frames: t.frames.map((f, i) => {
       if (f.symbol || imageOf(r, f)?.uuid !== uuid) return f;
-      const s = symbols[hex(f.address)];
+      const s = symbols[hex(lookupAddress(f, i))];
       return s ? { ...f, ...s } : f;
     }),
   }));
   return { ...r, threads };
+}
+
+/** 第 0 帧是 PC；其余是返回地址，指向调用的下一条指令，减 1 才落在调用那一行（和 Apple 的符号化一致）。 */
+function lookupAddress(f: Frame, index: number): number {
+  return index === 0 ? f.address : f.address - 1;
 }
 
 export function hex(n: number, width = 0): string {
