@@ -1,0 +1,7 @@
+node_modules/
+# 构建产物：打包前用 `yarn build` 和 cargo 生成
+web/
+dist/
+target/
+.yarn/
+*.oiplugin

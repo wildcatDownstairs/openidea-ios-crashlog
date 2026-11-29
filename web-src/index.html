@@ -1,0 +1,142 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Crash Report</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: var(--openidea-bg);
+        color: var(--openidea-fg);
+        font: var(--openidea-font-size, 13px) var(--openidea-font-ui, system-ui);
+      }
+      main {
+        padding: 12px 16px 32px;
+      }
+      .bar {
+        position: sticky;
+        top: 0;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        padding: 6px 16px;
+        background: var(--openidea-bg-elevated);
+        border-bottom: 1px solid var(--openidea-border);
+      }
+      .bar .status {
+        flex: 1;
+        color: var(--openidea-fg-muted);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      button {
+        font: inherit;
+        color: var(--openidea-fg);
+        background: var(--openidea-bg-input);
+        border: 1px solid var(--openidea-border);
+        border-radius: 4px;
+        padding: 2px 10px;
+        cursor: pointer;
+      }
+      button:hover {
+        background: var(--openidea-bg-hover);
+      }
+      h1 {
+        font-size: 1.3em;
+        margin: 4px 0 2px;
+        color: var(--openidea-fg-strong);
+      }
+      .meta {
+        color: var(--openidea-fg-muted);
+        margin-bottom: 12px;
+      }
+      .exception {
+        border-left: 3px solid var(--openidea-danger);
+        padding: 4px 10px;
+        margin-bottom: 16px;
+        font-family: var(--openidea-font-mono, monospace);
+      }
+      .exception .type {
+        color: var(--openidea-danger);
+        font-weight: 600;
+      }
+      .missing {
+        margin: 0 0 12px;
+        padding: 6px 10px;
+        border: 1px solid var(--openidea-warning);
+        border-radius: 4px;
+      }
+      .missing div + div {
+        margin-top: 4px;
+      }
+      details {
+        margin-bottom: 8px;
+      }
+      summary {
+        cursor: pointer;
+        padding: 3px 0;
+        color: var(--openidea-fg-strong);
+        font-weight: 600;
+      }
+      summary .q {
+        font-weight: normal;
+        color: var(--openidea-fg-muted);
+      }
+      .crashed summary {
+        color: var(--openidea-danger);
+      }
+      table {
+        border-collapse: collapse;
+        font-family: var(--openidea-font-mono, monospace);
+        font-size: 0.95em;
+        width: 100%;
+      }
+      td {
+        padding: 1px 8px 1px 0;
+        vertical-align: top;
+        white-space: nowrap;
+      }
+      td.sym {
+        white-space: normal;
+        word-break: break-word;
+        width: 100%;
+      }
+      tr.sys {
+        color: var(--openidea-fg-muted);
+      }
+      tr.app td.img {
+        color: var(--openidea-fg-strong);
+        font-weight: 600;
+      }
+      .n {
+        text-align: right;
+        color: var(--openidea-fg-muted);
+      }
+      .addr {
+        color: var(--openidea-fg-muted);
+      }
+      a {
+        color: var(--openidea-link);
+        text-decoration: none;
+        cursor: pointer;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      .error {
+        color: var(--openidea-danger);
+        padding: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bar">
+      <span class="status" id="status"></span>
+      <button id="copy">Copy as Text</button>
+    </div>
+    <main id="main"></main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

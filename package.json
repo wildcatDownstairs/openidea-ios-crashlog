@@ -1,0 +1,17 @@
+{
+  "name": "openidea-ios-crashlog",
+  "private": true,
+  "type": "module",
+  "packageManager": "yarn@4.3.1",
+  "scripts": {
+    "build": "tsc --noEmit && vite build && yarn build:wasm",
+    "build:wasm": "cargo build --release --target wasm32-wasip2 && mkdir -p dist && cp target/wasm32-wasip2/release/openidea_ios_crashlog.wasm dist/plugin.wasm",
+    "watch": "vite build --watch",
+    "lint": "tsc --noEmit",
+    "test": "node --test web-src/*.test.ts && cargo test"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vite": "^7.2.2"
+  }
+}

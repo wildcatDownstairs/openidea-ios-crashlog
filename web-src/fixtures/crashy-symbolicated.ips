@@ -1,0 +1,442 @@
+{"app_name":"Crashy","timestamp":"2026-11-29 14:50:02.00 +0900","app_version":"","slice_uuid":"d1c9d461-f647-39dc-88a2-b9ca521fbbc4","build_version":"","platform":7,"bundleID":"dev.example.Crashy","bug_type":"309","os_version":"macOS 27.3 (26C5047e)","name":"Crashy"}
+{
+  "procName": "Crashy",
+  "procPath": "/Users/USER/Library/Developer/CoreSimulator/Devices/00000000-0000-0000-0000-000000000001/data/Containers/Bundle/Application/00000000-0000-0000-0000-000000000002/Crashy.app/Crashy",
+  "bundleInfo": {
+    "CFBundleIdentifier": "dev.example.Crashy"
+  },
+  "osVersion": {
+    "train": "macOS 27.3",
+    "build": "26C5047e",
+    "releaseType": "User"
+  },
+  "captureTime": "2026-11-29 14:49:33.8921 +0900",
+  "cpuType": "ARM-64",
+  "pid": 4242,
+  "exception": {
+    "codes": "0x0000000000000001, 0x00000001c16c48c0",
+    "rawCodes": [
+      1,
+      7540066496
+    ],
+    "type": "EXC_BREAKPOINT",
+    "signal": "SIGTRAP"
+  },
+  "termination": {
+    "flags": 0,
+    "code": 5,
+    "namespace": "SIGNAL",
+    "indicator": "Trace/BPT trap: 5",
+    "byProc": "exc handler",
+    "byPid": 16625
+  },
+  "faultingThread": 0,
+  "threads": [
+    {
+      "triggered": true,
+      "id": 90608275,
+      "queue": "com.apple.main-thread",
+      "frames": [
+        {
+          "imageOffset": 1054912,
+          "symbol": "closure #1 in closure #1 in _assertionFailure(_:_:file:line:flags:)",
+          "symbolLocation": 348,
+          "imageIndex": 7
+        },
+        {
+          "imageOffset": 1053756,
+          "symbol": "_assertionFailure(_:_:file:line:flags:)",
+          "symbolLocation": 188,
+          "imageIndex": 7
+        },
+        {
+          "imageOffset": 958048,
+          "symbol": "Array._checkSubscript(_:wasNativeTypeChecked:)",
+          "symbolLocation": 152,
+          "imageIndex": 7
+        },
+        {
+          "imageOffset": 960160,
+          "symbol": "Array.subscript.getter",
+          "symbolLocation": 84,
+          "imageIndex": 7
+        },
+        {
+          "imageOffset": 8816,
+          "sourceLine": 20,
+          "sourceFile": "Order.swift",
+          "symbol": "Order.price(at:)",
+          "imageIndex": 0,
+          "symbolLocation": 76
+        },
+        {
+          "imageOffset": 8340,
+          "sourceLine": 14,
+          "sourceFile": "Order.swift",
+          "symbol": "Order.total()",
+          "imageIndex": 0,
+          "symbolLocation": 428
+        },
+        {
+          "imageOffset": 7724,
+          "sourceLine": 8,
+          "sourceFile": "Order.swift",
+          "symbol": "static Order.load()",
+          "imageIndex": 0,
+          "symbolLocation": 136
+        },
+        {
+          "imageOffset": 5136,
+          "sourceLine": 10,
+          "sourceFile": "CrashyApp.swift",
+          "symbol": "closure #1 in closure #1 in closure #1 in CrashyApp.body.getter",
+          "imageIndex": 0,
+          "symbolLocation": 12
+        },
+        {
+          "imageOffset": 5192,
+          "sourceFile": "/<compiler-generated>",
+          "symbol": "thunk for @escaping @callee_guaranteed () -> ()",
+          "symbolLocation": 48,
+          "imageIndex": 0
+        },
+        {
+          "imageOffset": 114616,
+          "symbol": "_dispatch_client_callout",
+          "symbolLocation": 12,
+          "imageIndex": 8
+        },
+        {
+          "imageOffset": 24696,
+          "symbol": "_dispatch_continuation_pop",
+          "symbolLocation": 776,
+          "imageIndex": 8
+        },
+        {
+          "imageOffset": 102496,
+          "symbol": "_dispatch_source_invoke",
+          "symbolLocation": 1804,
+          "imageIndex": 8
+        },
+        {
+          "imageOffset": 68660,
+          "symbol": "_dispatch_main_queue_drain",
+          "symbolLocation": 644,
+          "imageIndex": 8
+        },
+        {
+          "imageOffset": 68000,
+          "symbol": "_dispatch_main_queue_callback_4CF",
+          "symbolLocation": 40,
+          "imageIndex": 8
+        },
+        {
+          "imageOffset": 631524,
+          "symbol": "__CFRUNLOOP_IS_SERVICING_THE_MAIN_DISPATCH_QUEUE__",
+          "symbolLocation": 12,
+          "imageIndex": 9
+        },
+        {
+          "imageOffset": 627964,
+          "symbol": "__CFRunLoopRun",
+          "symbolLocation": 1896,
+          "imageIndex": 9
+        },
+        {
+          "imageOffset": 606272,
+          "symbol": "_CFRunLoopRunSpecificWithOptions",
+          "symbolLocation": 496,
+          "imageIndex": 9
+        },
+        {
+          "imageOffset": 10668,
+          "symbol": "GSEventRunModal",
+          "symbolLocation": 116,
+          "imageIndex": 10
+        },
+        {
+          "imageOffset": 26439216,
+          "symbol": "UIApplicationMain",
+          "symbolLocation": 124,
+          "imageIndex": 11
+        },
+        {
+          "imageOffset": 8460552,
+          "symbol": "closure #1 in KitRendererCommon(_:)",
+          "symbolLocation": 164,
+          "imageIndex": 12
+        },
+        {
+          "imageOffset": 8460164,
+          "symbol": "runApp<A>(_:)",
+          "symbolLocation": 204,
+          "imageIndex": 12
+        },
+        {
+          "imageOffset": 5830480,
+          "symbol": "static App.main()",
+          "symbolLocation": 148,
+          "imageIndex": 12
+        },
+        {
+          "imageOffset": 5996,
+          "sourceFile": "/<compiler-generated>",
+          "symbol": "static CrashyApp.$main()",
+          "symbolLocation": 40,
+          "imageIndex": 0
+        },
+        {
+          "imageOffset": 6168,
+          "sourceFile": "CrashyApp.swift",
+          "symbol": "main",
+          "symbolLocation": 12,
+          "imageIndex": 0
+        },
+        {
+          "imageOffset": 66384,
+          "symbol": "start_sim",
+          "symbolLocation": 20,
+          "imageIndex": 1
+        },
+        {
+          "imageOffset": 204688,
+          "symbol": "start",
+          "symbolLocation": 6652,
+          "imageIndex": 6
+        }
+      ]
+    },
+    {
+      "id": 90608329,
+      "frames": []
+    },
+    {
+      "id": 90608344,
+      "queue": "com.apple.root.utility-qos",
+      "frames": [
+        {
+          "imageOffset": 406164,
+          "symbol": "swift_conformsToProtocolMaybeInstantiateSuperclasses(swift::TargetMetadata<swift::InProcess> const*, swift::TargetProtocolDescriptor<swift::InProcess> const*, bool)",
+          "symbolLocation": 3300,
+          "imageIndex": 7
+        },
+        {
+          "imageOffset": 396820,
+          "symbol": "swift_conformsToProtocol",
+          "symbolLocation": 60,
+          "imageIndex": 7
+        },
+        {
+          "imageOffset": 130140,
+          "symbol": "AG::LayoutDescriptor::Builder::should_visit_fields(AG::swift::metadata const*, bool)",
+          "symbolLocation": 324,
+          "imageIndex": 14
+        },
+        {
+          "imageOffset": 133380,
+          "symbol": "AG::LayoutDescriptor::make_layout(AG::swift::metadata const*, AGComparisonMode, AG::LayoutDescriptor::HeapMode)",
+          "symbolLocation": 96,
+          "imageIndex": 14
+        },
+        {
+          "imageOffset": 134228,
+          "symbol": "AG::(anonymous namespace)::TypeDescriptorCache::fetch(AG::swift::metadata const*, unsigned int, AG::LayoutDescriptor::HeapMode, int)",
+          "symbolLocation": 368,
+          "imageIndex": 14
+        },
+        {
+          "imageOffset": 129876,
+          "symbol": "AG::LayoutDescriptor::Builder::should_visit_fields(AG::swift::metadata const*, bool)",
+          "symbolLocation": 60,
+          "imageIndex": 14
+        },
+        {
+          "imageOffset": 129532,
+          "symbol": "AG::LayoutDescriptor::Builder::visit_element(AG::swift::metadata const*, AG::swift::metadata::ref_kind, unsigned long, unsigned long)",
+          "symbolLocation": 116,
+          "imageIndex": 14
+        },
+        {
+          "imageOffset": 38380,
+          "symbol": "AG::swift::metadata_visitor::visit_field(AG::swift::metadata const*, AG::swift::field_record const&, unsigned long, unsigned long)",
+          "symbolLocation": 132,
+          "imageIndex": 14
+        },
+        {
+          "imageOffset": 36272,
+          "symbol": "AG::swift::metadata::visit(AG::swift::metadata_visitor&) const",
+          "symbolLocation": 780,
+          "imageIndex": 14
+        },
+        {
+          "imageOffset": 133396,
+          "symbol": "AG::LayoutDescriptor::make_layout(AG::swift::metadata const*, AGComparisonMode, AG::LayoutDescriptor::HeapMode)",
+          "symbolLocation": 112,
+          "imageIndex": 14
+        }
+      ]
+    }
+  ],
+  "usedImages": [
+    {
+      "source": "P",
+      "arch": "arm64",
+      "base": 4372037632,
+      "CFBundleIdentifier": "dev.example.Crashy",
+      "size": 16384,
+      "uuid": "d1c9d461-f647-39dc-88a2-b9ca521fbbc4",
+      "path": "/Users/USER/Library/Developer/CoreSimulator/Devices/00000000-0000-0000-0000-000000000001/data/Containers/Bundle/Application/00000000-0000-0000-0000-000000000002/Crashy.app/Crashy",
+      "name": "Crashy"
+    },
+    {
+      "source": "P",
+      "arch": "arm64",
+      "base": 4374839296,
+      "size": 376832,
+      "uuid": "6fae6738-0877-3f55-80b9-6ae42fcb8606",
+      "path": "/Volumes/VOLUME/*/dyld_sim",
+      "name": "dyld_sim"
+    },
+    {
+      "source": "P",
+      "arch": "arm64",
+      "base": 4372135936,
+      "size": 49152,
+      "uuid": "4ed9093e-9dd9-309d-ac9c-00e6ae0a094f",
+      "path": "/usr/lib/system/libsystem_platform.dylib",
+      "name": "libsystem_platform.dylib"
+    },
+    {
+      "source": "P",
+      "arch": "arm64",
+      "base": 4374134784,
+      "size": 262144,
+      "uuid": "bd854593-4221-3a9e-a9b9-138166b5fd20",
+      "path": "/usr/lib/system/libsystem_kernel.dylib",
+      "name": "libsystem_kernel.dylib"
+    },
+    {
+      "source": "P",
+      "arch": "arm64",
+      "base": 4372316160,
+      "size": 65536,
+      "uuid": "1fff4fd2-6c3b-3c60-b6ee-32d9a31c2aa2",
+      "path": "/usr/lib/system/libsystem_pthread.dylib",
+      "name": "libsystem_pthread.dylib"
+    },
+    {
+      "source": "P",
+      "arch": "arm64",
+      "base": 4386930688,
+      "size": 49152,
+      "uuid": "12c7ec97-b630-3c56-b481-4edb0606935e",
+      "path": "/Volumes/VOLUME/*/libobjc-trampolines.dylib",
+      "name": "libobjc-trampolines.dylib"
+    },
+    {
+      "source": "P",
+      "arch": "arm64e",
+      "base": 4372627456,
+      "size": 802816,
+      "uuid": "dc546397-680d-304e-a110-67c8c4d5dd3e",
+      "path": "/usr/lib/dyld",
+      "name": "dyld"
+    },
+    {
+      "source": "P",
+      "arch": "arm64",
+      "base": 7539011584,
+      "size": 4962641,
+      "uuid": "4bac37fd-036c-3819-88c4-d0183173216a",
+      "path": "/Volumes/VOLUME/*/libswiftCore.dylib",
+      "name": "libswiftCore.dylib"
+    },
+    {
+      "source": "P",
+      "arch": "arm64",
+      "base": 8158027776,
+      "size": 281688,
+      "uuid": "a0ea2486-b842-3ba5-aedf-210e821d01f7",
+      "path": "/Volumes/VOLUME/*/libdispatch.dylib",
+      "name": "libdispatch.dylib"
+    },
+    {
+      "source": "P",
+      "arch": "arm64",
+      "base": 7517544448,
+      "size": 3588624,
+      "uuid": "d2c8aa56-482c-35ea-b4d3-54c2b5f58adc",
+      "path": "/Volumes/VOLUME/*/CoreFoundation.framework/CoreFoundation",
+      "name": "CoreFoundation"
+    },
+    {
+      "source": "P",
+      "arch": "arm64",
+      "base": 9153114112,
+      "size": 31996,
+      "uuid": "b5c0c276-a8c5-3e18-895f-2e4dbda804a8",
+      "path": "/Volumes/VOLUME/*/GraphicsServices.framework/GraphicsServices",
+      "name": "GraphicsServices"
+    },
+    {
+      "source": "P",
+      "arch": "arm64",
+      "base": 7579103232,
+      "size": 37171821,
+      "uuid": "e9cbebe9-bfee-3385-af52-d32c606e46be",
+      "path": "/Volumes/VOLUME/*/UIKitCore.framework/UIKitCore",
+      "name": "UIKitCore"
+    },
+    {
+      "source": "P",
+      "arch": "arm64",
+      "base": 7672930304,
+      "size": 19362364,
+      "uuid": "480ec830-2694-3017-bea4-230c8818dded",
+      "path": "/Volumes/VOLUME/*/SwiftUI.framework/SwiftUI",
+      "name": "SwiftUI"
+    },
+    {
+      "size": 0,
+      "source": "A",
+      "base": 0,
+      "uuid": "00000000-0000-0000-0000-000000000000"
+    },
+    {
+      "source": "P",
+      "arch": "arm64",
+      "base": 7672668160,
+      "size": 258808,
+      "uuid": "2b62913e-c889-35f4-98d9-fac049b8284a",
+      "path": "/Volumes/VOLUME/*/AttributeGraph.framework/AttributeGraph",
+      "name": "AttributeGraph"
+    },
+    {
+      "source": "P",
+      "arch": "arm64",
+      "base": 9843621888,
+      "size": 453604,
+      "uuid": "00c3bd12-5bad-3dd3-bf94-3844ac6c633c",
+      "path": "/Volumes/VOLUME/*/ArgumentParserInternal.framework/ArgumentParserInternal",
+      "name": "ArgumentParserInternal"
+    },
+    {
+      "source": "P",
+      "arch": "arm64",
+      "base": 7780139008,
+      "size": 124664,
+      "uuid": "12062460-3b5c-3b98-8d37-c7962f3f22e0",
+      "path": "/Volumes/VOLUME/*/libsystem_trace.dylib",
+      "name": "libsystem_trace.dylib"
+    },
+    {
+      "source": "P",
+      "arch": "arm64",
+      "base": 8101298176,
+      "size": 148144,
+      "uuid": "8be20643-a5d6-3089-8154-b5f4de7c5f75",
+      "path": "/Volumes/VOLUME/*/RTCReporting.framework/RTCReporting",
+      "name": "RTCReporting"
+    }
+  ]
+}

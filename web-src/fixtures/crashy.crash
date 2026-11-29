@@ -1,0 +1,70 @@
+Process:            Crashy
+Identifier:         dev.example.Crashy
+Date/Time:          2026-11-29 14:49:33.8921 +0900
+OS Version:         macOS 27.3 (26C5047e)
+
+Exception Type:     EXC_BREAKPOINT (SIGTRAP)
+Exception Codes:    0x0000000000000001, 0x00000001c16c48c0
+Termination Reason: SIGNAL 5 Trace/BPT trap: 5
+Triggered by Thread: 0
+
+Thread 0 Crashed:: Dispatch queue: com.apple.main-thread
+0   libswiftCore.dylib   0x00000001c16c48c0 closure #1 in closure #1 in _assertionFailure(_:_:file:line:flags:) + 348
+1   libswiftCore.dylib   0x00000001c16c443c _assertionFailure(_:_:file:line:flags:) + 188
+2   libswiftCore.dylib   0x00000001c16ace60 Array._checkSubscript(_:wasNativeTypeChecked:) + 152
+3   libswiftCore.dylib   0x00000001c16ad6a0 Array.subscript.getter + 84
+4   Crashy               0x0000000104982270 0x104980000 + 8816
+5   Crashy               0x0000000104982094 0x104980000 + 8340
+6   Crashy               0x0000000104981e2c 0x104980000 + 7724
+7   Crashy               0x0000000104981410 0x104980000 + 5136
+8   Crashy               0x0000000104981448 0x104980000 + 5192
+9   libdispatch.dylib    0x00000001e6435fb8 _dispatch_client_callout + 12
+10  libdispatch.dylib    0x00000001e6420078 _dispatch_continuation_pop + 776
+11  libdispatch.dylib    0x00000001e6433060 _dispatch_source_invoke + 1804
+12  libdispatch.dylib    0x00000001e642ac34 _dispatch_main_queue_drain + 644
+13  libdispatch.dylib    0x00000001e642a9a0 _dispatch_main_queue_callback_4CF + 40
+14  CoreFoundation       0x00000001c01e42e4 __CFRUNLOOP_IS_SERVICING_THE_MAIN_DISPATCH_QUEUE__ + 12
+15  CoreFoundation       0x00000001c01e34fc __CFRunLoopRun + 1896
+16  CoreFoundation       0x00000001c01de040 _CFRunLoopRunSpecificWithOptions + 496
+17  GraphicsServices     0x00000002219199ac GSEventRunModal + 116
+18  UIKitCore            0x00000001c5535e30 UIApplicationMain + 124
+19  SwiftUI              0x00000001c9d8b908 closure #1 in KitRendererCommon(_:) + 164
+20  SwiftUI              0x00000001c9d8b784 runApp<A>(_:) + 204
+21  SwiftUI              0x00000001c9b09750 static App.main() + 148
+22  Crashy               0x000000010498176c 0x104980000 + 5996
+23  Crashy               0x0000000104981818 0x104980000 + 6168
+24  dyld_sim             0x0000000104c3c350 start_sim + 20
+25  dyld                 0x0000000104a41f90 start + 6652
+
+Thread 1:
+
+Thread 2:: Dispatch queue: com.apple.root.utility-qos
+0   libswiftCore.dylib   0x00000001c1626294 swift_conformsToProtocolMaybeInstantiateSuperclasses(swift::TargetMetadata<swift::InProcess> const*, swift::TargetProtocolDescriptor<swift::InProcess> const*, bool) + 3300
+1   libswiftCore.dylib   0x00000001c1623e14 swift_conformsToProtocol + 60
+2   AttributeGraph       0x00000001c9559c5c AG::LayoutDescriptor::Builder::should_visit_fields(AG::swift::metadata const*, bool) + 324
+3   AttributeGraph       0x00000001c955a904 AG::LayoutDescriptor::make_layout(AG::swift::metadata const*, AGComparisonMode, AG::LayoutDescriptor::HeapMode) + 96
+4   AttributeGraph       0x00000001c955ac54 AG::(anonymous namespace)::TypeDescriptorCache::fetch(AG::swift::metadata const*, unsigned int, AG::LayoutDescriptor::HeapMode, int) + 368
+5   AttributeGraph       0x00000001c9559b54 AG::LayoutDescriptor::Builder::should_visit_fields(AG::swift::metadata const*, bool) + 60
+6   AttributeGraph       0x00000001c95599fc AG::LayoutDescriptor::Builder::visit_element(AG::swift::metadata const*, AG::swift::metadata::ref_kind, unsigned long, unsigned long) + 116
+7   AttributeGraph       0x00000001c95435ec AG::swift::metadata_visitor::visit_field(AG::swift::metadata const*, AG::swift::field_record const&, unsigned long, unsigned long) + 132
+8   AttributeGraph       0x00000001c9542db0 AG::swift::metadata::visit(AG::swift::metadata_visitor&) const + 780
+9   AttributeGraph       0x00000001c955a914 AG::LayoutDescriptor::make_layout(AG::swift::metadata const*, AGComparisonMode, AG::LayoutDescriptor::HeapMode) + 112
+
+Binary Images:
+       0x104980000 -        0x104983fff Crashy arm64  <d1c9d461f64739dc88a2b9ca521fbbc4> /Users/USER/Library/Developer/CoreSimulator/Devices/00000000-0000-0000-0000-000000000001/data/Containers/Bundle/Application/00000000-0000-0000-0000-000000000002/Crashy.app/Crashy
+       0x104c2c000 -        0x104c87fff dyld_sim arm64  <6fae673808773f5580b96ae42fcb8606> /Volumes/VOLUME/*/dyld_sim
+       0x104998000 -        0x1049a3fff libsystem_platform.dylib arm64  <4ed9093e9dd9309dac9c00e6ae0a094f> /usr/lib/system/libsystem_platform.dylib
+       0x104b80000 -        0x104bbffff libsystem_kernel.dylib arm64  <bd85459342213a9ea9b9138166b5fd20> /usr/lib/system/libsystem_kernel.dylib
+       0x1049c4000 -        0x1049d3fff libsystem_pthread.dylib arm64  <1fff4fd26c3b3c60b6ee32d9a31c2aa2> /usr/lib/system/libsystem_pthread.dylib
+       0x1057b4000 -        0x1057bffff libobjc-trampolines.dylib arm64  <12c7ec97b6303c56b4814edb0606935e> /Volumes/VOLUME/*/libobjc-trampolines.dylib
+       0x104a10000 -        0x104ad3fff dyld arm64e  <dc546397680d304ea11067c8c4d5dd3e> /usr/lib/dyld
+       0x1c15c3000 -        0x1c1a7e950 libswiftCore.dylib arm64  <4bac37fd036c381988c4d0183173216a> /Volumes/VOLUME/*/libswiftCore.dylib
+       0x1e641a000 -        0x1e645ec57 libdispatch.dylib arm64  <a0ea2486b8423ba5aedf210e821d01f7> /Volumes/VOLUME/*/libdispatch.dylib
+       0x1c014a000 -        0x1c04b620f CoreFoundation arm64  <d2c8aa56482c35eab4d354c2b5f58adc> /Volumes/VOLUME/*/CoreFoundation.framework/CoreFoundation
+       0x221917000 -        0x22191ecfb GraphicsServices arm64  <b5c0c276a8c53e18895f2e4dbda804a8> /Volumes/VOLUME/*/GraphicsServices.framework/GraphicsServices
+       0x1c3bff000 -        0x1c5f7226c UIKitCore arm64  <e9cbebe9bfee3385af52d32c606e46be> /Volumes/VOLUME/*/UIKitCore.framework/UIKitCore
+       0x1c957a000 -        0x1ca7f123b SwiftUI arm64  <480ec83026943017bea4230c8818dded> /Volumes/VOLUME/*/SwiftUI.framework/SwiftUI
+       0x1c953a000 -        0x1c95792f7 AttributeGraph arm64  <2b62913ec88935f498d9fac049b8284a> /Volumes/VOLUME/*/AttributeGraph.framework/AttributeGraph
+       0x24ab9c000 -        0x24ac0abe3 ArgumentParserInternal arm64  <00c3bd125bad3dd3bf943844ac6c633c> /Volumes/VOLUME/*/ArgumentParserInternal.framework/ArgumentParserInternal
+       0x1cfbb8000 -        0x1cfbd66f7 libsystem_trace.dylib arm64  <120624603b5c3b988d37c7962f3f22e0> /Volumes/VOLUME/*/libsystem_trace.dylib
+       0x1e2e00000 -        0x1e2e242af RTCReporting arm64  <8be20643a5d630898154b5f4de7c5f75> /Volumes/VOLUME/*/RTCReporting.framework/RTCReporting
