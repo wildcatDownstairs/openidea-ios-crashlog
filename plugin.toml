@@ -1,11 +1,11 @@
 id = "wildcatdownstairs.ios-crashlog"
 name = "iOS Crash Log"
-version = "0.1.1"
-description = "Opens iOS crash reports (.ips and .crash) in a readable view: the exception, the crashed thread first, frames symbolicated with atos from the matching dSYM, click a frame to open its source line. macOS only. / 以易读的视图打开 iOS 崩溃报告（.ips 和 .crash）：异常信息、崩溃线程排在最前，用匹配的 dSYM 通过 atos 符号化，点击帧打开对应源码行。仅 macOS。"
+version = "0.1.2"
+description = "Tools › iOS Crash Log: Open Crash Report…, or open any .ips or .crash file. Opens iOS crash reports (.ips and .crash) in a readable view: the exception, the crashed thread first, frames symbolicated with atos from the matching dSYM, click a frame to open its source line. macOS only. / 入口：Tools › iOS Crash Log: Open Crash Report…，或直接打开 .ips、.crash 文件。以易读的视图打开 iOS 崩溃报告（.ips 和 .crash）：异常信息、崩溃线程排在最前，用匹配的 dSYM 通过 atos 符号化，点击帧打开对应源码行。仅 macOS。"
 authors = ["wildcatDownstairs"]
 homepage = "https://github.com/wildcatDownstairs/openidea-ios-crashlog"
 license = "MIT"
-change-notes = "0.1.1 — New plugin icon, with a dark variant. / 新的插件图标（含深色版本）。\n0.1.0 — First release: .ips and .crash reports, dSYM lookup by UUID (Spotlight, DerivedData, Archives, or Choose dSYM…), symbolication with atos, click to open the source line, copy the symbolicated report. / 首个版本：支持 .ips 和 .crash，按 UUID 查找 dSYM（Spotlight、DerivedData、Archives 或手动选择），用 atos 符号化，点击打开源码行，复制符号化后的报告。"
+change-notes = "0.1.2 — Tools › iOS Crash Log: Open Crash Report… lists the reports in ~/Library/Logs/DiagnosticReports, newest first. / Tools › iOS Crash Log: Open Crash Report… 按时间倒序列出 ~/Library/Logs/DiagnosticReports 里的报告。\n0.1.1 — New plugin icon, with a dark variant. / 新的插件图标（含深色版本）。\n0.1.0 — First release: .ips and .crash reports, dSYM lookup by UUID (Spotlight, DerivedData, Archives, or Choose dSYM…), symbolication with atos, click to open the source line, copy the symbolicated report. / 首个版本：支持 .ips 和 .crash，按 UUID 查找 dSYM（Spotlight、DerivedData、Archives 或手动选择），用 atos 符号化，点击打开源码行，复制符号化后的报告。"
 categories = ["tools"]
 icon = "icon.svg"
 icon-dark = "icon_dark.svg"
@@ -17,8 +17,18 @@ activation = ["on-view:report"]
 # project.read: find a frame's source file in the project and open it.
 required = ["project.read"]
 # atos: symbolicate. mdfind: find a dSYM by UUID with Spotlight. dwarfdump: check a dSYM's UUID.
-# fs.read: list DerivedData and Archives when Spotlight doesn't know the dSYM. clipboard: Copy as Text.
-optional = ["process:atos", "process:mdfind", "process:dwarfdump", "fs.read:~/Library/Developer/Xcode", "clipboard"]
+# fs.read: list DerivedData and Archives when Spotlight doesn't know the dSYM; list and open the
+# reports in DiagnosticReports (Open Crash Report…). clipboard: Copy as Text.
+optional = ["process:atos", "process:mdfind", "process:dwarfdump", "fs.read:~/Library/Developer/Xcode", "fs.read:~/Library/Logs/DiagnosticReports", "clipboard"]
+
+[[contributes.commands]]
+id = "open"
+title = "iOS Crash Log: Open Crash Report…"
+category = "iOS Crash Log"
+
+[[contributes.menus]]
+menu = "tools"
+command = "open"
 
 [[contributes.customEditors]]
 id = "report"

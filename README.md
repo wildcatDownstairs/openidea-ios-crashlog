@@ -2,6 +2,9 @@
 
 English · [简体中文](https://github.com/wildcatDownstairs/openidea-ios-crashlog/blob/main/README.zh-CN.md)
 
+**Where to find it:** _Tools › iOS Crash Log: Open Crash Report…_, or open any `.ips` or `.crash` file (File › Open…, the
+Project view).
+
 Opens iOS crash reports in [OpenIDEA](https://github.com/l0ng-ai/openidea) in a readable view: `.ips` (iOS 15
 and later: a JSON header line followed by a JSON body) and legacy `.crash` text reports.
 
@@ -17,6 +20,9 @@ and later: a JSON header line followed by a JSON body) and legacy `.crash` text 
 - _Copy as Text_ copies the report, symbolicated, in the legacy `.crash` layout
 
 `.ips` and `.crash` files open in this view by default; _Open as Text_ in the tab menu shows the raw report.
+_Tools › iOS Crash Log: Open Crash Report…_ lists the reports in `~/Library/Logs/DiagnosticReports` (where the crashes of
+Simulator apps land), newest first, and opens the chosen one from a copy in the plugin's own folder; _Choose a File in
+the Project…_ picks one in the open project.
 
 It is a web page (the custom editor, `[[contributes.customEditors]]` with `web`) plus a small WebAssembly component
 that runs the macOS tools, so it needs an OpenIDEA with plugin API 1.16 or later. macOS only (`atos`, `mdfind` and
@@ -29,6 +35,7 @@ that runs the macOS tools, so it needs an OpenIDEA with plugin API 1.16 or later
 | `process:mdfind` (optional)         | high | find a dSYM by UUID with Spotlight                                      |
 | `process:dwarfdump` (optional)      | high | check a dSYM's UUID                                                     |
 | `fs.read:~/Library/Developer/Xcode` | high | list DerivedData and Archives when Spotlight doesn't know the dSYM      |
+| `fs.read:~/Library/Logs/DiagnosticReports` | high | list and open the reports there (_Open Crash Report…_)   |
 | `clipboard` (optional)              | med. | _Copy as Text_                                                          |
 
 Without the optional ones the report still shows, unsymbolicated. It has no network access.

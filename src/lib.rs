@@ -8,11 +8,14 @@ use std::collections::HashMap;
 
 use openidea_plugin::host::{self, fs};
 use openidea_plugin::views::{View, ViewEvent, Viewport, Views};
-use openidea_plugin::{Error, FileDialog, FileFilter, Invocation, Plugin, register_plugin};
+use openidea_plugin::{Error, FileDialog, FileFilter, FileKind, Invocation, PickItem, Plugin, register_plugin};
 use serde_json::{Map, Value, json};
 
 pub const VIEW: &str = "report";
 const XCODE: &str = "~/Library/Developer/Xcode";
+/// Where macOS saves crash reports, the iOS Simulator's included.
+const REPORTS: &str = "~/Library/Logs/DiagnosticReports";
+const OTHER: &str = "\u{0}other";
 
 #[derive(Default)]
 pub struct CrashLog {
@@ -22,8 +25,66 @@ pub struct CrashLog {
 
 impl Plugin for CrashLog {
     fn run_command(&mut self, id: &str, _ctx: &Invocation, _arg: Option<&str>) -> Result<Option<String>, Error> {
-        Err(Error::NotFound(id.into()))
+        match id {
+            "open" => open_report().map(|_| None),
+            _ => Err(Error::NotFound(id.into())),
+        }
     }
+}
+
+fn is_report(name: &str) -> bool {
+    name.ends_with(".ips") || name.ends_with(".crash")
+}
+
+/// Report names, newest first: (name, modified seconds).
+pub fn newest_first(mut reports: Vec<(String, u64)>) -> Vec<String> {
+    reports.sort_by(|a, b| b.1.cmp(&a.1).then_with(|| a.0.cmp(&b.0)));
+    reports.into_iter().map(|(name, _)| name).collect()
+}
+
+/// Tools › Open Crash Report…: the reports in DiagnosticReports, newest first, or a file
+/// chosen in the project. The custom editor can only open project files and the plugin's
+/// own files, so a report from DiagnosticReports is copied into the plugin's directory.
+fn open_report() -> Result<(), Error> {
+    let listed = fs::read_dir(REPORTS);
+    let mut items = Vec::new();
+    if let Ok(entries) = &listed {
+        let _task = host::begin_task("Listing crash reports", false);
+        let reports = entries
+            .iter()
+            .filter(|e| e.kind == FileKind::File && is_report(&e.name))
+            .map(|e| {
+                let modified = fs::stat(&format!("{REPORTS}/{}", e.name)).ok().and_then(|s| s.modified).unwrap_or(0);
+                (e.name.clone(), modified)
+            })
+            .collect();
+        // ponytail: at most 200 listed; older ones through File › Open…
+        items.extend(newest_first(reports).into_iter().take(200).map(|n| PickItem::new(&n, &n)));
+    }
+    let other = match &listed {
+        Ok(_) if items.is_empty() => format!("No reports in {REPORTS}"),
+        Ok(_) => "A report in the project".to_owned(),
+        Err(Error::Denied(_)) => format!("Allow fs.read:{REPORTS} in Settings › Plugins to list its reports here"),
+        Err(e) => e.to_string(),
+    };
+    items.push(PickItem::new(OTHER, "Choose a File in the Project…").description(&other));
+    let Some(key) = host::pick("Open Crash Report", &items)? else { return Ok(()) };
+    if key != OTHER {
+        // ponytail: copies stay until uninstall; reports are a few hundred KB
+        let copy = format!("{}/{key}", fs::plugin_dir()?);
+        fs::write_bytes(&copy, &fs::read_bytes(&format!("{REPORTS}/{key}"))?)?;
+        return host::open_location(&copy, 0, 0);
+    }
+    let dialog = FileDialog {
+        save: false,
+        name: None,
+        filters: vec![FileFilter { name: "Crash Report".into(), extensions: vec!["ips".into(), "crash".into()] }],
+    };
+    let Some(path) = host::pick_file("Open Crash Report", &dialog)? else { return Ok(()) };
+    if host::project_of(&path).is_none() {
+        return Err(Error::Invalid(format!("{path} isn't in an open project: open it with File › Open…")));
+    }
+    host::open_location(&path, 0, 0)
 }
 
 /// `dwarfdump --uuid` lines: `UUID: D1C9…BBC4 (arm64) /x/Crashy.app.dSYM/Contents/Resources/DWARF/Crashy`
@@ -280,6 +341,12 @@ mod tests {
     use super::*;
 
     // Real output of dwarfdump and atos for the throwaway app the fixtures come from.
+    #[test]
+    fn reports_newest_first() {
+        let got = newest_first(vec![("a.ips".into(), 1), ("c.crash".into(), 3), ("b.ips".into(), 3)]);
+        assert_eq!(got, ["b.ips", "c.crash", "a.ips"]);
+    }
+
     #[test]
     fn dwarfdump_lines() {
         let text = "UUID: D1C9D461-F647-39DC-88A2-B9CA521FBBC4 (arm64) /dd/Crashy.app.dSYM/Contents/Resources/DWARF/Crashy\n\

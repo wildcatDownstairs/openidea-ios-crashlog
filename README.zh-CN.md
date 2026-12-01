@@ -2,6 +2,8 @@
 
 [English](https://github.com/wildcatDownstairs/openidea-ios-crashlog/blob/main/README.md) · 简体中文
 
+**入口：** _Tools › iOS Crash Log: Open Crash Report…_，或直接打开任意 `.ips`、`.crash` 文件（File › Open…、项目视图）。
+
 在 [OpenIDEA](https://github.com/l0ng-ai/openidea) 里以易读的视图打开 iOS 崩溃报告：`.ips`（iOS 15 及以后：一行 JSON
 头，后面是 JSON 正文）和旧版 `.crash` 文本报告。
 
@@ -17,6 +19,8 @@
 - _Copy as Text_ 以旧版 `.crash` 的格式复制符号化之后的报告
 
 `.ips` 和 `.crash` 文件默认用这个视图打开；标签页菜单里的 _Open as Text_ 显示原始报告。
+_Tools › iOS Crash Log: Open Crash Report…_ 按时间倒序列出 `~/Library/Logs/DiagnosticReports`（模拟器里 App 的崩溃报告也在这里）
+里的报告，选中后复制到插件自己的目录再打开；_Choose a File in the Project…_ 选当前项目里的报告。
 
 它由一个网页（自定义编辑器，带 `web` 的 `[[contributes.customEditors]]`）和一个运行 macOS 工具的小 WebAssembly
 组件组成，需要插件 API 1.16 及以后的 OpenIDEA。仅 macOS（`atos`、`mdfind`、`dwarfdump` 随 Xcode 安装）。能力：
@@ -28,6 +32,7 @@
 | `process:mdfind`（可选）            | 高   | 用 Spotlight 按 UUID 找 dSYM                        |
 | `process:dwarfdump`（可选）         | 高   | 校验 dSYM 的 UUID                                   |
 | `fs.read:~/Library/Developer/Xcode` | 高   | Spotlight 找不到 dSYM 时列出 DerivedData 和 Archives |
+| `fs.read:~/Library/Logs/DiagnosticReports` | 高 | 列出并打开那里的报告（_Open Crash Report…_） |
 | `clipboard`（可选）                 | 中   | _Copy as Text_                                      |
 
 不授予可选能力时报告照样显示，只是不符号化。插件没有网络访问。
